@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About | Rooba's Catering</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+:root {
+  --navy-primary: #1e1a5b;
+  --navy-dark: #120e43;
+  --gold-accent: #d4af37;
+  --gold-light: #fbeea7;
+  --red-accent: #e63946;
+  --warm-bg-1: #ffffff;
+  --warm-bg-2: #faf8f5;
+  --warm-bg-3: #f4f0ea;
+  --text-primary: #2b2b36;
+  --text-muted: #6c757d;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-primary);
+  background-color: var(--warm-bg-1);
+}
+
+/* HERO SECTION */
+.about-hero {
+  background: url('images/team.jpg') center/cover no-repeat;
+  min-height: 52vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(30, 26, 91, 0.18);
+}
+.about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(30, 26, 91, 0.88) 0%, rgba(20, 16, 60, 0.65) 55%, rgba(0, 0, 0, 0.3) 100%);
+}
+.about-hero .hero-inner {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  max-width: 680px;
+}
+
+.hero-label {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  margin-bottom: 0.75rem;
+  background: rgba(212, 175, 55, 0.12);
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.about-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
+}
+
+.about-hero p.hero-subtitle {
+  font-size: 1.12rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.btn-custom-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--red-accent);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(230, 57, 70, 0.35);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+.btn-custom-hero:hover {
+  background: #c62836;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(230, 57, 70, 0.45);
+  color: #ffffff !important;
+}
+
+/* FADE IN ANIMATION */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* WHO WE ARE - EDITORIAL ASYMMETRIC LAYOUT */
+.who-we-are-section {
+  padding: 90px 0;
+  background-color: var(--warm-bg-1);
+}
+
+.section-overline {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  margin-bottom: 0.5rem;
+}
+
+.editorial-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  color: var(--navy-primary);
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+}
+
+.gold-accent-line {
+  width: 55px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-accent), #f1c40f);
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.editorial-pullquote {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.5rem 2rem;
+  background: var(--warm-bg-2);
+  border-left: 4px solid var(--gold-accent);
+  border-radius: 0 12px 12px 0;
+  margin-top: 1.5rem;
+}
+.editorial-pullquote .quote-icon {
+  font-size: 1.75rem;
+  color: rgba(212, 175, 55, 0.4);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.editorial-pullquote p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--navy-primary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.editorial-body {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #4a4a5a;
+  margin-bottom: 2rem;
+}
+
+/* HIGHLIGHT CARDS GRID */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.highlight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #ffffff;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 26, 91, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.highlight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(30, 26, 91, 0.09);
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.highlight-card .icon-box {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  background: rgba(30, 26, 91, 0.06);
+  color: var(--navy-primary);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.highlight-card:hover .icon-box {
+  background: var(--navy-primary);
+  color: var(--gold-accent);
+}
+
+.highlight-card .card-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy-primary);
+  line-height: 1.4;
+  margin: 0;
+  align-self: center;
+}
+
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--warm-bg-2);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* MEET OUR TEAM SECTION */
+.team-section {
+  padding: 85px 0;
+  background-color: var(--warm-bg-2);
+}
+
+.team-frame {
+  position: relative;
+  display: inline-block;
+  border-radius: 16px;
+  padding: 10px;
+  background: #ffffff;
+  box-shadow: 0 14px 40px rgba(30, 26, 91, 0.12);
+}
+.team-photo {
+  border-radius: 12px;
+  object-fit: cover;
+  max-height: 480px;
+  width: 100%;
+}
+
+/* GLANCE THROUGH OUR JOURNEY - TIMELINE */
+.journey-section {
+  padding: 90px 0;
+  background-color: var(--warm-bg-3);
+}
+
+.timeline {
+  position: relative;
+  margin: 45px auto 10px;
+  max-width: 680px;
+  padding-left: 45px;
+  padding-right: 20px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  background: linear-gradient(180deg, var(--navy-primary) 0%, var(--gold-accent) 100%);
+  border-radius: 2px;
+}
+
+.timeline-point {
+  margin-bottom: 35px;
+  position: relative;
+  background: #ffffff;
+  padding: 1.5rem 1.75rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(30, 26, 91, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.timeline-point:hover {
+  transform: translateX(4px);
+  box-shadow: 0 10px 24px rgba(30, 26, 91, 0.1);
+}
+
+.timeline-point::before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  top: 24px;
+  width: 18px;
+  height: 18px;
+  background: var(--gold-accent);
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(30, 26, 91, 0.2);
+}
+
+.timeline-point h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--navy-primary);
+  margin-bottom: 0.4rem;
+}
+
+.timeline-point p {
+  font-size: 0.95rem;
+  color: #555566;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* TESTIMONIALS SECTION */
+.testimonials-section {
+  padding: 90px 0;
+  background-color: var(--warm-bg-1);
+}
+
+.review-card {
+  border: 1px solid rgba(30, 26, 91, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(30, 26, 91, 0.12) !important;
+}
+
+.stars {
+  color: var(--gold-accent);
+  letter-spacing: 2px;
+}
+
+.review-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold-accent);
+}
+
+@media (max-width: 768px) {
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-hero {
+    padding: 2.5rem 1.5rem !important;
+    min-height: 45vh;
+  }
+  .timeline {
+    padding-left: 35px;
+    padding-right: 10px;
+  }
+  .timeline-point::before {
+    left: -28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container align-items-center">
+    <a class="nav-brand text-decoration-none me-auto d-flex align-items-center" href="/index.html">
+      <h2 class="m-0 d-flex align-items-center text-white fs-6 fw-bold">
+        <img src="images/Rooba Catering Name & Logo.jpg" style="height:44px;width:44px;border-radius:50%;margin-right:10px;">
+        Rooba's Catering
+      </h2>
+    </a>
+    <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#aboutNavCollapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="aboutNavCollapse">
+      <ul class="nav-menu navbar-nav ms-auto align-items-center gap-lg-3" id="navMenu">
+        <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.pdf">Menu</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/about.html">About US</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gallery.html">Gallery</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="container my-4 fade-in">
+  <div class="about-hero p-5 d-flex justify-content-start align-items-center">
+    <div class="hero-inner text-start ms-md-4">
+      <span class="hero-label">HERITAGE & PASSION</span>
+      <h1>About Rooba's Catering</h1>
+      <p class="hero-subtitle">Where tradition meets taste — every plate tells a story.</p>
+      <a href="/services.html" class="btn-custom-hero">Explore Services <i class="fa-solid fa-arrow-right fs-6"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE ARE (EDITORIAL ASYMMETRIC LAYOUT) -->
+<section class="who-we-are-section fade-in">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+
+      <!-- Left Column: Story Label & Pull-Quote -->
+      <div class="col-lg-5">
+        <span class="section-overline">Our Story</span>
+        <h2 class="editorial-heading">Who We Are</h2>
+        <div class="gold-accent-line"></div>
+
+        <div class="editorial-pullquote">
+          <i class="fa-solid fa-quote-left quote-icon"></i>
+          <p>At <strong>Rooba's Catering</strong>, we believe that every celebration deserves food that is crafted with heart.</p>
+        </div>
+      </div>
+
+      <!-- Right Column: Paragraph & Highlights Grid -->
+      <div class="col-lg-7">
+        <p class="editorial-body">
+          We combine traditional flavors with a modern touch—ensuring every plate feels warm, memorable, and meaningful.
+        </p>
+
+        <div class="highlights-grid">
+          <div class="highlight-card">
+            <div class="icon-box"><i class="fa-solid fa-leaf"></i></div>
+            <p class="card-text">Fresh & locally sourced ingredients</p>
+          </div>
+          <div class="highlight-card">
+            <div class="icon-box"><i class="fa-solid fa-utensils"></i></div>
+            <p class="card-text">Customizable menus for every event</p>
+          </div>
+          <div class="highlight-card">
+            <div class="icon-box"><i class="fa-solid fa-people-group"></i></div>
+            <p class="card-text">Friendly and professional staff</p>
+          </div>
+          <div class="highlight-card">
+            <div class="icon-box"><i class="fa-solid fa-shield-heart"></i></div>
+            <p class="card-text">High standards of hygiene & care</p>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <div class="location-badge">
+            <i class="fa-solid fa-location-dot text-danger"></i>
+            Based in Tiruchirappalli • Serving across Tamil Nadu
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MEET OUR TEAM -->
+<section class="team-section fade-in">
+  <div class="container text-center">
+    <span class="section-overline">THE PEOPLE BEHIND THE FLAVOR</span>
+    <h2 class="editorial-heading mb-2">Meet Our Team</h2>
+    <div class="gold-accent-line mx-auto mb-4"></div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-9 col-lg-8">
+        <div class="team-frame">
+          <img src="images/team1.jpg" class="img-fluid team-photo" alt="Rooba's Catering Team">
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-4 text-muted small fw-medium">
+      The dedicated team behind every flavorful experience we create.
+    </p>
+  </div>
+</section>
+
+<!-- JOURNEY TIMELINE -->
+<section class="journey-section fade-in">
+  <div class="container text-center">
+    <span class="section-overline">MILESTONES</span>
+    <h2 class="editorial-heading mb-2">Glance Through Our Journey</h2>
+    <div class="gold-accent-line mx-auto mb-4"></div>
+
+    <div class="timeline text-start">
+      <div class="timeline-point">
+        <h3>2017</h3>
+        <p>Founded with a vision to serve authentic vegetarian delicacies in Coimbatore.</p>
+      </div>
+      <div class="timeline-point">
+        <h3>2020</h3>
+        <p>Built a loyal customer base across Coimbatore through consistent quality and service.</p>
+      </div>
+      <div class="timeline-point">
+        <h3>2024</h3>
+        <p>Introduced premium catering services for weddings and corporate events.</p>
+      </div>
+      <div class="timeline-point">
+        <h3>2026</h3>
+        <p>Continuing our journey with innovation, tradition, and customer delight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section fade-in">
+  <div class="container text-center">
+    <span class="section-overline">TESTIMONIALS</span>
+    <h2 class="editorial-heading mb-2">What Our Customers Say</h2>
+    <div class="gold-accent-line mx-auto mb-2"></div>
+    <p class="text-muted mb-4 small fw-medium">Real experiences, real satisfaction ✨</p>
+
+    <div class="row g-4 justify-content-center text-start">
+
+      <!-- Review 1 -->
+      <div class="col-md-4">
+        <div class="shadow-sm p-4 rounded-4 bg-white h-100 review-card d-flex flex-column justify-content-between">
+          <div>
+            <div class="stars mb-2">★★★★★</div>
+            <h5 class="mb-2 fw-bold text-dark">Love the Quality</h5>
+            <p class="small text-muted lh-base">
+              “The food was delicious and hygienic. Everyone appreciated the taste and service. Absolutely wonderful!”
+            </p>
+          </div>
+          <div class="d-flex align-items-center gap-3 mt-3 pt-3 border-top">
+            <img src="https://lh3.googleusercontent.com/a/ACg8ocIJp90ami4Ev8VgMdFM0n-hMFM5WK_7teot929Xj_2GJNFFDw=w97-h97-p-rp-mo-br100" class="review-img" alt="Ammu Keerthi">
+            <h6 class="mb-0 fw-semibold text-dark fs-6">Ammu Keerthi</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="col-md-4">
+        <div class="shadow-sm p-4 rounded-4 bg-white h-100 review-card d-flex flex-column justify-content-between">
+          <div>
+            <div class="stars mb-2">★★★★★</div>
+            <h5 class="mb-2 fw-bold text-dark">Excellent Service</h5>
+            <p class="small text-muted lh-base">
+              “One of the best catering services. Friendly staff and consistent food quality. Highly recommended!”
+            </p>
+          </div>
+          <div class="d-flex align-items-center gap-3 mt-3 pt-3 border-top">
+            <img src="https://lh3.googleusercontent.com/a-/ALV-UjXL-aPQbpIpLLXbhOQ-PeIszYtjZI50d_NzOS8CX_ltOhUDOhox=w97-h97-p-rp-mo-br100" class="review-img" alt="Yuvaraj M">
+            <h6 class="mb-0 fw-semibold text-dark fs-6">Yuvaraj M</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="col-md-4">
+        <div class="shadow-sm p-4 rounded-4 bg-white h-100 review-card d-flex flex-column justify-content-between">
+          <div>
+            <div class="stars mb-2">★★★★★</div>
+            <h5 class="mb-2 fw-bold text-dark">Affordable & Reliable</h5>
+            <p class="small text-muted lh-base">
+              “Very delicious food and neat service. Best catering for all types of family functions.”
+            </p>
+          </div>
+          <div class="d-flex align-items-center gap-3 mt-3 pt-3 border-top">
+            <img src="https://lh3.googleusercontent.com/a/ACg8ocJgtrt1AsDQj1N_eZ83C_4eK2R9fnSILaAgHp6mxglcpYOKHg=w97-h97-p-rp-mo-br100" class="review-img" alt="Aswin R">
+            <h6 class="mb-0 fw-semibold text-dark fs-6">Aswin R</h6>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/main.js"></script>
+<script>
+const y = document.getElementById('year');
+if (y) y.textContent = new Date().getFullYear();
+
+/* keep fade-in behavior safe */
+const sections = document.querySelectorAll('.fade-in');
+function reveal(){ sections.forEach(sec => {
+  if (sec.getBoundingClientRect().top < window.innerHeight - 60) sec.classList.add('visible');
+}); }
+window.addEventListener('scroll', reveal);
+window.addEventListener('load', reveal);
+</script>
+
+</body>
+</html>

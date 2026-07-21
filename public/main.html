@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooba's Catering | Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #d4145a 0%, #fbb03b 100%);
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -5%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(20px);
+      }
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      margin-bottom: 12px;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      animation: slideDown 0.8s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    header p {
+      opacity: 0.95;
+      font-size: 18px;
+      position: relative;
+      z-index: 1;
+      animation: slideUp 0.8s ease 0.2s both;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    header .icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+      display: block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .menu-intro {
+      text-align: center;
+      margin-bottom: 50px;
+      animation: fadeIn 1s ease 0.4s both;
+    }
+
+    .menu-intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .menu-intro p {
+      font-size: 16px;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      margin-bottom: 50px;
+    }
+
+    .menu-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+      padding: 32px;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+      position: relative;
+      overflow: hidden;
+      border-top: 4px solid #d4145a;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .menu-card:hover::before {
+      left: 100%;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 45px rgba(212, 20, 90, 0.2);
+    }
+
+    .menu-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 12px;
+      color: #d4145a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-card h2 i {
+      font-size: 24px;
+    }
+
+    .price-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #d4145a, #fbb03b);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      font-size: 16px;
+      box-shadow: 0 4px 15px rgba(212, 20, 90, 0.3);
+    }
+
+    .menu-items {
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .menu-items li {
+      list-style: none;
+      margin-bottom: 12px;
+      font-size: 15px;
+      padding-left: 28px;
+      position: relative;
+      color: #555;
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+
+    .menu-items li:hover {
+      color: #d4145a;
+      padding-left: 35px;
+    }
+
+    .menu-items li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #fbb03b;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .note {
+      margin-top: 60px;
+      background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+      border-left: 5px solid #fbb03b;
+      animation: slideUp 0.8s ease 0.6s both;
+    }
+
+    .note h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #d4145a;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .note h3 i {
+      font-size: 24px;
+    }
+
+    .note ul {
+      padding-left: 0;
+    }
+
+    .note ul li {
+      list-style: none;
+      margin-bottom: 12px;
+      padding-left: 28px;
+      position: relative;
+      font-size: 15px;
+      color: #666;
+    }
+
+    .note ul li::before {
+      content: '♦';
+      position: absolute;
+      left: 0;
+      color: #fbb03b;
+      font-size: 14px;
+    }
+
+    .menu-section-heading {
+      text-align: center;
+      margin-top: 50px;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #d4145a;
+      animation: slideDown 0.8s ease;
+    }
+
+    .menu-section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: #d4145a;
+      margin: 0;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 2px 4px rgba(212, 20, 90, 0.1);
+    }
+
+    .menu-section-heading p {
+      color: #666;
+      font-size: 14px;
+      margin-top: 8px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-section-heading i {
+      margin-right: 12px;
+      font-size: 38px;
+      color: #fbb03b;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      margin-top: 80px;
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: #fff;
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 14px;
+      box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    footer p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .footer-icon {
+      margin-right: 8px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 42px;
+      }
+
+      header p {
+        font-size: 16px;
+      }
+
+      .menu-intro h2 {
+        font-size: 28px;
+      }
+
+      .menu-grid {
+        gap: 20px;
+      }
+
+      .menu-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <i class="fas fa-utensils icon"></i>
+  <h1>Rooba's Catering</h1>
+  <p>🍛 Delicious Food Catering • Traditional & Premium Menus 🍛</p>
+</header>
+
+<div class="container">
+  <div class="menu-intro">
+    <h2>Our Signature Menus</h2>
+    <p>Choose from our carefully crafted menu options, perfect for all occasions and celebrations</p>
+  </div>
+
+  <div class="menu-section-heading">
+    <h2><i class="fas fa-sun"></i>Breakfast Menu</h2>
+    <p>Start your day with our delicious breakfast options</p>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <h2><i class="fas fa-leaf"></i>Regular Menu</h2>
+      <div class="price-tag">₹180 – ₹240 per plate</div>
+      <ul class="menu-items">
+        <li>Kesari / Sweet</li>
+        <li>Idli</li>
+        <li>Vada</li>
+        <li>Sambar & Chutney</li>
+        <li>Poriyal</li>
+        <li>Rasam</li>
+        <li>Curd</li>
+        <li>Appalam</li>
+        <li>Rice</li>
+      </ul>
+    </div>
+     
+
+    <div class="menu-card">
+      <h2><i class="fas fa-crown"></i>Semi Premium Menu</h2>
+      <div class="price-tag">₹230 – ₹275 per plate</div>
+      <ul class="menu-items">
+        <li>Ghee Sweet / Halwa</li>
+        <li>Idli & Vada</li>
+        <li>Veg Briyani / Lemon Rice</li>
+        <li>Kootu / Poriyal</li>
+        <li>Chapati with Kurma</li>
+        <li>Rasam & Curd</li>
+        <li>Payasam</li>
+        <li>Appalam</li>
+      </ul>
+    </div>
+
+    <div class="menu-card">
+      <h2><i class="fas fa-star"></i>Premium Menu</h2>
+      <div class="price-tag">₹275 – ₹350 per plate</div>
+      <ul class="menu-items">
+        <li>Milk Sweet / Ghee Sweet</li>
+        <li>Idli, Vada, Sweet Bonda</li>
+        <li>Veg & Special Rice Variety</li>
+        <li>Paneer / Kurma</li>
+        <li>Sambar, Rasam, Curd</li>
+        <li>Payasam</li>
+        <li>Sweet Beeda</li>
+        <li>Ice Cream</li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="menu-section-heading">
+    <h2><i class="fas fa-sun"></i>Lunch Menu</h2>
+    <p>Start your day with our delicious breakfast options</p>
+  </div>
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <h2><i class="fas fa-leaf"></i>Regular Menu</h2>
+      <div class="price-tag">₹180 – ₹240 per plate</div>
+      <ul class="menu-items">
+        <li>Kesari / Sweet</li>
+        <li>Idli</li>
+        <li>Vada</li>
+        <li>Sambar & Chutney</li>
+        <li>Poriyal</li>
+        <li>Rasam</li>
+        <li>Curd</li>
+        <li>Appalam</li>
+        <li>Rice</li>
+      </ul>
+    </div>
+
+    <div class="menu-card">
+      <h2><i class="fas fa-crown"></i>Semi Premium Menu</h2>
+      <div class="price-tag">₹230 – ₹275 per plate</div>
+      <ul class="menu-items">
+        <li>Ghee Sweet / Halwa</li>
+        <li>Idli & Vada</li>
+        <li>Veg Briyani / Lemon Rice</li>
+        <li>Kootu / Poriyal</li>
+        <li>Chapati with Kurma</li>
+        <li>Rasam & Curd</li>
+        <li>Payasam</li>
+        <li>Appalam</li>
+      </ul>
+    </div>
+
+    <div class="menu-card">
+      <h2><i class="fas fa-star"></i>Premium Menu</h2>
+      <div class="price-tag">₹275 – ₹350 per plate</div>
+      <ul class="menu-items">
+        <li>Milk Sweet / Ghee Sweet</li>
+        <li>Idli, Vada, Sweet Bonda</li>
+        <li>Veg & Special Rice Variety</li>
+        <li>Paneer / Kurma</li>
+        <li>Sambar, Rasam, Curd</li>
+        <li>Payasam</li>
+        <li>Sweet Beeda</li>
+        <li>Ice Cream</li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="menu-section-heading">
+    <h2><i class="fas fa-sun"></i>Dinner Menu</h2>
+    <p>Start your day with our delicious breakfast options</p>
+  </div>
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <h2><i class="fas fa-leaf"></i>Regular Menu</h2>
+      <div class="price-tag">₹180 – ₹240 per plate</div>
+      <ul class="menu-items">
+        <li>Kesari / Sweet</li>
+        <li>Idli</li>
+        <li>Vada</li>
+        <li>Sambar & Chutney</li>
+        <li>Poriyal</li>
+        <li>Rasam</li>
+        <li>Curd</li>
+        <li>Appalam</li>
+        <li>Rice</li>
+      </ul>
+    </div>
+
+    <div class="menu-card">
+      <h2><i class="fas fa-crown"></i>Semi Premium Menu</h2>
+      <div class="price-tag">₹230 – ₹275 per plate</div>
+      <ul class="menu-items">
+        <li>Ghee Sweet / Halwa</li>
+        <li>Idli & Vada</li>
+        <li>Veg Briyani / Lemon Rice</li>
+        <li>Kootu / Poriyal</li>
+        <li>Chapati with Kurma</li>
+        <li>Rasam & Curd</li>
+        <li>Payasam</li>
+        <li>Appalam</li>
+      </ul>
+    </div>
+
+    <div class="menu-card">
+      <h2><i class="fas fa-star"></i>Premium Menu</h2>
+      <div class="price-tag">₹275 – ₹350 per plate</div>
+      <ul class="menu-items">
+        <li>Milk Sweet / Ghee Sweet</li>
+        <li>Idli, Vada, Sweet Bonda</li>
+        <li>Veg & Special Rice Variety</li>
+        <li>Paneer / Kurma</li>
+        <li>Sambar, Rasam, Curd</li>
+        <li>Payasam</li>
+        <li>Sweet Beeda</li>
+        <li>Ice Cream</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <h3><i class="fas fa-info-circle"></i>Additional Charges</h3>
+    <ul>
+      <li>Service Charges</li>
+      <li>Water Bottles</li>
+      <li>Ice Cream / Sweet Beeda (if extra)</li>
+    </ul>
+  </div>
+</div>
+  
+
+<footer>
+  <p><i class="fas fa-copyright footer-icon"></i>2026 Rooba's Catering • Ganapathy, Coimbatore | <i class="fas fa-phone footer-icon"></i>Contact: 98942 55502</p>
+</footer>
+
+</body>
+</html>

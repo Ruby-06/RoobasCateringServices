@@ -1,0 +1,51 @@
+<section class="video-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Catering Videos</h2>
+      <p>Our live catering setups and event highlights</p>
+    </div>
+
+    <div class="row" id="videoContainer">
+      <!-- Videos will load here -->
+    </div>
+  </div>
+</section>
+
+<!-- ✅ ADD SCRIPT HERE (after section) -->
+<script>
+  const videoContainer = document.getElementById("videoContainer");
+
+  const videos = [
+    {
+      title: "Wedding Catering Setup",
+      src: "videos/catering_setup.mp4",
+      poster: "images/gallery/overall_view.jpg",
+      duration: "5:20 min"
+    },
+    {
+      title: "Live Serving Event",
+      src: "videos/live_serving.mp4",
+      poster: "images/gallery/serving.jpg",
+      duration: "4:10 min"
+    }
+  ];
+
+  videos.forEach(video => {
+    const col = document.createElement("div");
+    col.className = "col-md-4 mb-4";
+
+    col.innerHTML = `
+      <div class="video-card">
+        <video controls poster="${video.poster}">
+          <source src="${video.src}" type="video/mp4">
+        </video>
+        <div class="video-info">
+          <h6>${video.title}</h6>
+          <span>${video.duration}</span>
+        </div>
+      </div>
+    `;
+
+    videoContainer.appendChild(col);
+  });
+</script>
